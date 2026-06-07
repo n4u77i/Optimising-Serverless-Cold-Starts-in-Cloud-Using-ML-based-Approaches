@@ -1,0 +1,210 @@
+{
+  "dataset": {
+    "rows": 4806458,
+    "train_rows": 3845166,
+    "test_rows": 961292,
+    "train_sample_rows": 250000,
+    "test_sample_rows": 150000,
+    "runtime_counts": {
+      "unknown": 4806458
+    },
+    "latency_summary_ms": {
+      "mean_ms": 1.9873270822917826,
+      "median_ms": 1.0,
+      "p95_ms": 10.295227449999999,
+      "p99_ms": 11.836101419999972
+    }
+  },
+  "model": {
+    "algorithm": "RandomForestRegressor on log(latency_ms)",
+    "backend": "random_forest",
+    "accelerator": "cpu",
+    "library_version": "scikit-learn",
+    "why_it_fits": "This trace is a large tabular dataset with non-linear relationships, mixed categorical/numeric features, and a heavily skewed regression target.",
+    "features": [
+      "runtime",
+      "region",
+      "function_bucket",
+      "memoryMB",
+      "hour_sin",
+      "hour_cos",
+      "weekday_sin",
+      "weekday_cos",
+      "log_function_frequency"
+    ],
+    "regression_summary": {
+      "random_forest": {
+        "mae_ms": 0.6404710661552694,
+        "rmse_ms": 1.7664047932719273,
+        "r2": 0.5944590026928888,
+        "mape_percent": 25.324224890156966
+      },
+      "median_baseline": {
+        "mae_ms": 1.1040494234666667,
+        "rmse_ms": 2.9854330289242537,
+        "r2": -0.1584277762558195,
+        "mape_percent": 20.894138840835772
+      }
+    }
+  },
+  "optimization": {
+    "technique": "Prediction-guided selective prewarming",
+    "assumption": "The top-k predicted slow cold starts are prewarmed and their cold start latency is reduced to the 1st-percentile warm floor estimated from the training data.",
+    "warm_floor_ms": 1.0,
+    "selected_budget_fraction": 0.1,
+    "random_policy": [
+      {
+        "budget_fraction": 0.0,
+        "baseline_mean_ms": 2.104049423466667,
+        "baseline_p95_ms": 9.663752549999995,
+        "optimized_mean_ms": 2.104049423466667,
+        "optimized_p95_ms": 9.663752549999995,
+        "total_saved_ms": 0.0
+      },
+      {
+        "budget_fraction": 0.01,
+        "baseline_mean_ms": 2.104049423466667,
+        "baseline_p95_ms": 9.663752549999995,
+        "optimized_mean_ms": 2.093745169889167,
+        "optimized_p95_ms": 9.616931462499993,
+        "total_saved_ms": 1545.638036625
+      },
+      {
+        "budget_fraction": 0.02,
+        "baseline_mean_ms": 2.104049423466667,
+        "baseline_p95_ms": 9.663752549999995,
+        "optimized_mean_ms": 2.0824328446925,
+        "optimized_p95_ms": 9.537023506249984,
+        "total_saved_ms": 3242.4868161249997
+      },
+      {
+        "budget_fraction": 0.05,
+        "baseline_mean_ms": 2.104049423466667,
+        "baseline_p95_ms": 9.663752549999995,
+        "optimized_mean_ms": 2.04926786985,
+        "optimized_p95_ms": 9.241217724999983,
+        "total_saved_ms": 8217.2330425
+      },
+      {
+        "budget_fraction": 0.1,
+        "baseline_mean_ms": 2.104049423466667,
+        "baseline_p95_ms": 9.663752549999995,
+        "optimized_mean_ms": 1.9946634952283333,
+        "optimized_p95_ms": 8.671303543749987,
+        "total_saved_ms": 16407.889235749997
+      },
+      {
+        "budget_fraction": 0.2,
+        "baseline_mean_ms": 2.104049423466667,
+        "baseline_p95_ms": 9.663752549999995,
+        "optimized_mean_ms": 1.8841547162658334,
+        "optimized_p95_ms": 7.8316999249999855,
+        "total_saved_ms": 32984.206080125
+      }
+    ],
+    "ml_guided_policy": [
+      {
+        "budget_fraction": 0.0,
+        "baseline_mean_ms": 2.104049423466667,
+        "baseline_p95_ms": 9.663752549999995,
+        "optimized_mean_ms": 2.104049423466667,
+        "optimized_p95_ms": 9.663752549999995,
+        "total_saved_ms": 0.0
+      },
+      {
+        "budget_fraction": 0.01,
+        "baseline_mean_ms": 2.104049423466667,
+        "baseline_p95_ms": 9.663752549999995,
+        "optimized_mean_ms": 1.978529234626667,
+        "optimized_p95_ms": 8.119101649999992,
+        "total_saved_ms": 18828.028326
+      },
+      {
+        "budget_fraction": 0.02,
+        "baseline_mean_ms": 2.104049423466667,
+        "baseline_p95_ms": 9.663752549999995,
+        "optimized_mean_ms": 1.8792176657933335,
+        "optimized_p95_ms": 7.258134949999997,
+        "total_saved_ms": 33724.763651
+      },
+      {
+        "budget_fraction": 0.05,
+        "baseline_mean_ms": 2.104049423466667,
+        "baseline_p95_ms": 9.663752549999995,
+        "optimized_mean_ms": 1.6275960787200003,
+        "optimized_p95_ms": 5.355215199999993,
+        "total_saved_ms": 71468.001712
+      },
+      {
+        "budget_fraction": 0.1,
+        "baseline_mean_ms": 2.104049423466667,
+        "baseline_p95_ms": 9.663752549999995,
+        "optimized_mean_ms": 1.5085389540133334,
+        "optimized_p95_ms": 3.10724879999998,
+        "total_saved_ms": 89326.570418
+      },
+      {
+        "budget_fraction": 0.2,
+        "baseline_mean_ms": 2.104049423466667,
+        "baseline_p95_ms": 9.663752549999995,
+        "optimized_mean_ms": 1.2919714226199999,
+        "optimized_p95_ms": 2.2918122999999984,
+        "total_saved_ms": 121811.70012699999
+      }
+    ],
+    "oracle_upper_bound": [
+      {
+        "budget_fraction": 0.0,
+        "baseline_mean_ms": 2.104049423466667,
+        "baseline_p95_ms": 9.663752549999995,
+        "optimized_mean_ms": 2.104049423466667,
+        "optimized_p95_ms": 9.663752549999995,
+        "total_saved_ms": 0.0
+      },
+      {
+        "budget_fraction": 0.01,
+        "baseline_mean_ms": 2.104049423466667,
+        "baseline_p95_ms": 9.663752549999995,
+        "optimized_mean_ms": 1.9482910934133335,
+        "optimized_p95_ms": 8.118873449999997,
+        "total_saved_ms": 23363.749508
+      },
+      {
+        "budget_fraction": 0.02,
+        "baseline_mean_ms": 2.104049423466667,
+        "baseline_p95_ms": 9.663752549999995,
+        "optimized_mean_ms": 1.8475175117333333,
+        "optimized_p95_ms": 7.257539649999993,
+        "total_saved_ms": 38479.78676
+      },
+      {
+        "budget_fraction": 0.05,
+        "baseline_mean_ms": 2.104049423466667,
+        "baseline_p95_ms": 9.663752549999995,
+        "optimized_mean_ms": 1.5614148594466666,
+        "optimized_p95_ms": 4.953951399999996,
+        "total_saved_ms": 81395.184603
+      },
+      {
+        "budget_fraction": 0.1,
+        "baseline_mean_ms": 2.104049423466667,
+        "baseline_p95_ms": 9.663752549999995,
+        "optimized_mean_ms": 1.2588722216066666,
+        "optimized_p95_ms": 2.4556000999999994,
+        "total_saved_ms": 126776.580279
+      },
+      {
+        "budget_fraction": 0.2,
+        "baseline_mean_ms": 2.104049423466667,
+        "baseline_p95_ms": 9.663752549999995,
+        "optimized_mean_ms": 1.09466763776,
+        "optimized_p95_ms": 1.7097556499999997,
+        "total_saved_ms": 151407.267856
+      }
+    ]
+  },
+  "artifacts": {
+    "plot": "/kaggle/working/huawei_results_ml_random_forest/optimization_summary.png",
+    "metrics": "/kaggle/working/huawei_results_ml_random_forest/metrics.json"
+  }
+}

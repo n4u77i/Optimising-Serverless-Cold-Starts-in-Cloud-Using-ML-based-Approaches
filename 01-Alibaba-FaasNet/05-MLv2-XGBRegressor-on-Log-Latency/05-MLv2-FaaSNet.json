@@ -1,0 +1,224 @@
+{
+  "dataset": {
+    "rows": 1629445,
+    "train_rows": 1303556,
+    "test_rows": 325889,
+    "train_sample_rows": 250000,
+    "test_sample_rows": 150000,
+    "runtime_counts": {
+      "nodejs8": 387343,
+      "nodejs6": 341630,
+      "python3": 258929,
+      "python2.7": 192254,
+      "java8": 135780,
+      "nodejs12": 114056,
+      "nodejs10": 73154,
+      "php7.2": 56072,
+      "debian8": 33321,
+      "custom": 19228,
+      "dotnetcore2.1": 4586,
+      "nodejs4.4": 4238,
+      "custom-container": 3799,
+      "golang1.8": 3315,
+      "java11": 1740
+    },
+    "latency_summary_ms": {
+      "mean_ms": 3850.8300304065447,
+      "median_ms": 861.4049029999999,
+      "p95_ms": 19191.6209497999,
+      "p99_ms": 36022.01598284
+    }
+  },
+  "model": {
+    "algorithm": "XGBRegressor on log(latency_ms)",
+    "backend": "xgboost",
+    "accelerator": "cpu",
+    "library_version": "3.1.3",
+    "why_it_fits": "This trace is a large tabular dataset with non-linear relationships, mixed categorical/numeric features, and a heavily skewed regression target.",
+    "features": [
+      "runtime",
+      "region",
+      "function_bucket",
+      "memoryMB",
+      "hour_sin",
+      "hour_cos",
+      "weekday_sin",
+      "weekday_cos",
+      "log_function_frequency"
+    ],
+    "regression_summary": {
+      "xgboost": {
+        "mae_ms": 1618.6640689473402,
+        "rmse_ms": 3974.331054288113,
+        "r2": 0.669535793795967,
+        "mape_percent": 40.5023476417134
+      },
+      "median_baseline": {
+        "mae_ms": 3092.4234237011333,
+        "rmse_ms": 7450.1242461204865,
+        "r2": -0.16124371658899328,
+        "mape_percent": 65.55538298260984
+      }
+    }
+  },
+  "optimization": {
+    "technique": "Prediction-guided selective prewarming",
+    "assumption": "The top-k predicted slow cold starts are prewarmed and their cold start latency is reduced to the 1st-percentile warm floor estimated from the training data.",
+    "warm_floor_ms": 354.96914309,
+    "selected_budget_fraction": 0.1,
+    "random_policy": [
+      {
+        "budget_fraction": 0.0,
+        "baseline_mean_ms": 3643.88570911714,
+        "baseline_p95_ms": 17628.538415649968,
+        "optimized_mean_ms": 3643.88570911714,
+        "optimized_p95_ms": 17628.538415649968,
+        "total_saved_ms": 0.0
+      },
+      {
+        "budget_fraction": 0.01,
+        "baseline_mean_ms": 3643.88570911714,
+        "baseline_p95_ms": 17628.538415649968,
+        "optimized_mean_ms": 3609.8026948929837,
+        "optimized_p95_ms": 17485.227736506236,
+        "total_saved_ms": 5112452.133623376
+      },
+      {
+        "budget_fraction": 0.02,
+        "baseline_mean_ms": 3643.88570911714,
+        "baseline_p95_ms": 17628.538415649968,
+        "optimized_mean_ms": 3577.3145208954143,
+        "optimized_p95_ms": 17350.931906512487,
+        "total_saved_ms": 9985678.233258877
+      },
+      {
+        "budget_fraction": 0.05,
+        "baseline_mean_ms": 3643.88570911714,
+        "baseline_p95_ms": 17628.538415649968,
+        "optimized_mean_ms": 3477.7819967275,
+        "optimized_p95_ms": 16851.768549237473,
+        "total_saved_ms": 24915556.858446
+      },
+      {
+        "budget_fraction": 0.1,
+        "baseline_mean_ms": 3643.88570911714,
+        "baseline_p95_ms": 17628.538415649968,
+        "optimized_mean_ms": 3313.305744900643,
+        "optimized_p95_ms": 15857.546250168722,
+        "total_saved_ms": 49586994.63247462
+      },
+      {
+        "budget_fraction": 0.2,
+        "baseline_mean_ms": 3643.88570911714,
+        "baseline_p95_ms": 17628.538415649968,
+        "optimized_mean_ms": 2985.6524871391234,
+        "optimized_p95_ms": 13574.045097718714,
+        "total_saved_ms": 98734983.2967025
+      }
+    ],
+    "ml_guided_policy": [
+      {
+        "budget_fraction": 0.0,
+        "baseline_mean_ms": 3643.88570911714,
+        "baseline_p95_ms": 17628.538415649968,
+        "optimized_mean_ms": 3643.88570911714,
+        "optimized_p95_ms": 17628.538415649968,
+        "total_saved_ms": 0.0
+      },
+      {
+        "budget_fraction": 0.01,
+        "baseline_mean_ms": 3643.88570911714,
+        "baseline_p95_ms": 17628.538415649968,
+        "optimized_mean_ms": 3348.0646473759134,
+        "optimized_p95_ms": 14778.326399599988,
+        "total_saved_ms": 44373159.261184
+      },
+      {
+        "budget_fraction": 0.02,
+        "baseline_mean_ms": 3643.88570911714,
+        "baseline_p95_ms": 17628.538415649968,
+        "optimized_mean_ms": 3062.553341490067,
+        "optimized_p95_ms": 12360.895030149979,
+        "total_saved_ms": 87199855.144061
+      },
+      {
+        "budget_fraction": 0.05,
+        "baseline_mean_ms": 3643.88570911714,
+        "baseline_p95_ms": 17628.538415649968,
+        "optimized_mean_ms": 2348.59001682404,
+        "optimized_p95_ms": 9680.54988849998,
+        "total_saved_ms": 194294353.84396502
+      },
+      {
+        "budget_fraction": 0.1,
+        "baseline_mean_ms": 3643.88570911714,
+        "baseline_p95_ms": 17628.538415649968,
+        "optimized_mean_ms": 1836.5184938051664,
+        "optimized_p95_ms": 7101.0257091999965,
+        "total_saved_ms": 271105082.29679596
+      },
+      {
+        "budget_fraction": 0.2,
+        "baseline_mean_ms": 3643.88570911714,
+        "baseline_p95_ms": 17628.538415649968,
+        "optimized_mean_ms": 1269.2718619645336,
+        "optimized_p95_ms": 4689.177964,
+        "total_saved_ms": 356192077.072891
+      }
+    ],
+    "oracle_upper_bound": [
+      {
+        "budget_fraction": 0.0,
+        "baseline_mean_ms": 3643.88570911714,
+        "baseline_p95_ms": 17628.538415649968,
+        "optimized_mean_ms": 3643.88570911714,
+        "optimized_p95_ms": 17628.538415649968,
+        "total_saved_ms": 0.0
+      },
+      {
+        "budget_fraction": 0.01,
+        "baseline_mean_ms": 3643.88570911714,
+        "baseline_p95_ms": 17628.538415649968,
+        "optimized_mean_ms": 3269.303244864287,
+        "optimized_p95_ms": 14368.117762199978,
+        "total_saved_ms": 56187369.637928
+      },
+      {
+        "budget_fraction": 0.02,
+        "baseline_mean_ms": 3643.88570911714,
+        "baseline_p95_ms": 17628.538415649968,
+        "optimized_mean_ms": 2913.6559597324203,
+        "optimized_p95_ms": 12049.090593449995,
+        "total_saved_ms": 109534462.407708
+      },
+      {
+        "budget_fraction": 0.05,
+        "baseline_mean_ms": 3643.88570911714,
+        "baseline_p95_ms": 17628.538415649968,
+        "optimized_mean_ms": 2167.9419029454994,
+        "optimized_p95_ms": 9144.372744849987,
+        "total_saved_ms": 221391570.92574602
+      },
+      {
+        "budget_fraction": 0.1,
+        "baseline_mean_ms": 3643.88570911714,
+        "baseline_p95_ms": 17628.538415649968,
+        "optimized_mean_ms": 1580.8580521991266,
+        "optimized_p95_ms": 6144.268722849995,
+        "total_saved_ms": 309454148.537702
+      },
+      {
+        "budget_fraction": 0.2,
+        "baseline_mean_ms": 3643.88570911714,
+        "baseline_p95_ms": 17628.538415649968,
+        "optimized_mean_ms": 979.9830000720332,
+        "optimized_p95_ms": 3269.6426702499975,
+        "total_saved_ms": 399585406.356766
+      }
+    ]
+  },
+  "artifacts": {
+    "plot": "/kaggle/working/faasnet_results/optimization_summary.png",
+    "metrics": "/kaggle/working/faasnet_results/metrics.json"
+  }
+}

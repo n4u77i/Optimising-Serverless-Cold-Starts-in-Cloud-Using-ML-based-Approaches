@@ -1,0 +1,352 @@
+{
+  "dataset": {
+    "rows": 1629445,
+    "train_rows": 1303556,
+    "test_rows": 325889,
+    "train_sample_rows": 300000,
+    "validation_rows": 30000,
+    "test_sample_rows": 150000,
+    "runtime_counts": {
+      "nodejs8": 387343,
+      "nodejs6": 341630,
+      "python3": 258929,
+      "python2.7": 192254,
+      "java8": 135780,
+      "nodejs12": 114056,
+      "nodejs10": 73154,
+      "php7.2": 56072,
+      "debian8": 33321,
+      "custom": 19228,
+      "dotnetcore2.1": 4586,
+      "nodejs4.4": 4238,
+      "custom-container": 3799,
+      "golang1.8": 3315,
+      "java11": 1740
+    },
+    "latency_summary_ms": {
+      "mean_ms": 3850.8300304065447,
+      "median_ms": 861.4049029999999,
+      "p95_ms": 19191.6209497999,
+      "p99_ms": 36022.01598284
+    }
+  },
+  "model": {
+    "algorithm": "Embedding-based Tabular Neural Network",
+    "architecture": "embedding_mlp",
+    "backend": "pytorch",
+    "accelerator": "cpu",
+    "hidden_dims": [
+      256,
+      128,
+      64
+    ],
+    "dropout": 0.15,
+    "why_it_fits": "An embedding-based tabular neural network is suitable for mixed categorical/numeric trace data. Entity embeddings learn dense representations for runtime, region, and function groups, while the MLP models non-linear interactions with memory and temporal features.",
+    "features": [
+      "runtime",
+      "region",
+      "function_bucket",
+      "memoryMB",
+      "hour_sin",
+      "hour_cos",
+      "weekday_sin",
+      "weekday_cos",
+      "log_function_frequency"
+    ],
+    "hyperparameters": {
+      "epochs": 20,
+      "batch_size": 4096,
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "hidden_dims": [
+        256,
+        128,
+        64
+      ],
+      "dropout": 0.15,
+      "patience": 4
+    },
+    "training_summary": {
+      "best_valid_loss": 0.14932605984210967,
+      "best_epoch": 20,
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss": 4.906777494388156,
+          "valid_loss": 3.494903890101115
+        },
+        {
+          "epoch": 2,
+          "train_loss": 2.2171622609350417,
+          "valid_loss": 1.0943441241582235
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.45481305652547765,
+          "valid_loss": 0.2696974762439728
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.34852262131902906,
+          "valid_loss": 0.18862224813302358
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.332812234710764,
+          "valid_loss": 0.1773578294436137
+        },
+        {
+          "epoch": 6,
+          "train_loss": 0.3218379666487376,
+          "valid_loss": 0.1734873689810435
+        },
+        {
+          "epoch": 7,
+          "train_loss": 0.3145422322008345,
+          "valid_loss": 0.16978133965333303
+        },
+        {
+          "epoch": 8,
+          "train_loss": 0.30876317530031555,
+          "valid_loss": 0.1664837676048279
+        },
+        {
+          "epoch": 9,
+          "train_loss": 0.3017280904434345,
+          "valid_loss": 0.16197123934427898
+        },
+        {
+          "epoch": 10,
+          "train_loss": 0.29583729183055735,
+          "valid_loss": 0.16077493588924407
+        },
+        {
+          "epoch": 11,
+          "train_loss": 0.2909679905396921,
+          "valid_loss": 0.1582748469988505
+        },
+        {
+          "epoch": 12,
+          "train_loss": 0.28629587724473743,
+          "valid_loss": 0.1595860535144806
+        },
+        {
+          "epoch": 13,
+          "train_loss": 0.2827174136426714,
+          "valid_loss": 0.15514825811386107
+        },
+        {
+          "epoch": 14,
+          "train_loss": 0.2785793119042008,
+          "valid_loss": 0.15429984842936198
+        },
+        {
+          "epoch": 15,
+          "train_loss": 0.27579304830233253,
+          "valid_loss": 0.15463276733557382
+        },
+        {
+          "epoch": 16,
+          "train_loss": 0.2710440408265149,
+          "valid_loss": 0.1541514290571213
+        },
+        {
+          "epoch": 17,
+          "train_loss": 0.26922635131765293,
+          "valid_loss": 0.15121807621320088
+        },
+        {
+          "epoch": 18,
+          "train_loss": 0.2657746107348689,
+          "valid_loss": 0.14995000228881836
+        },
+        {
+          "epoch": 19,
+          "train_loss": 0.263236686985581,
+          "valid_loss": 0.15178958081404367
+        },
+        {
+          "epoch": 20,
+          "train_loss": 0.25900833179332594,
+          "valid_loss": 0.14932605984210967
+        }
+      ],
+      "test_loss": 0.15941169145584105
+    },
+    "regression_summary": {
+      "deep_learning_model": {
+        "mae_ms": 1695.934326171875,
+        "rmse_ms": 4050.6759929671,
+        "r2": 0.6567177772521973,
+        "mape_percent": 44.32938003540039
+      },
+      "median_baseline": {
+        "mae_ms": 3092.44677734375,
+        "rmse_ms": 7452.090981731235,
+        "r2": -0.16185688972473145,
+        "mape_percent": 65.1595687866211
+      }
+    }
+  },
+  "optimization": {
+    "technique": "Deep learning prediction-guided selective prewarming",
+    "assumption": "The top-k predicted slow cold starts are prewarmed and their cold start latency is reduced to the 1st-percentile warm floor estimated from the training data.",
+    "warm_floor_ms": 354.55134883,
+    "selected_budget_fraction": 0.1,
+    "random_policy": [
+      {
+        "budget_fraction": 0.0,
+        "baseline_mean_ms": 3643.8857421875,
+        "baseline_p95_ms": 17628.529296875,
+        "optimized_mean_ms": 3643.8857421875,
+        "optimized_p95_ms": 17628.529296875,
+        "total_saved_ms": 0.0
+      },
+      {
+        "budget_fraction": 0.01,
+        "baseline_mean_ms": 3643.8857421875,
+        "baseline_p95_ms": 17628.529296875,
+        "optimized_mean_ms": 3609.798583984375,
+        "optimized_p95_ms": 17485.22412109375,
+        "total_saved_ms": 5113078.8125
+      },
+      {
+        "budget_fraction": 0.02,
+        "baseline_mean_ms": 3643.8857421875,
+        "baseline_p95_ms": 17628.529296875,
+        "optimized_mean_ms": 3577.3060607910156,
+        "optimized_p95_ms": 17350.927734375,
+        "total_saved_ms": 9986931.5
+      },
+      {
+        "budget_fraction": 0.05,
+        "baseline_mean_ms": 3643.8857421875,
+        "baseline_p95_ms": 17628.529296875,
+        "optimized_mean_ms": 3477.761199951172,
+        "optimized_p95_ms": 16851.76123046875,
+        "total_saved_ms": 24918690.25
+      },
+      {
+        "budget_fraction": 0.1,
+        "baseline_mean_ms": 3643.8857421875,
+        "baseline_p95_ms": 17628.529296875,
+        "optimized_mean_ms": 3313.2640075683594,
+        "optimized_p95_ms": 15857.538818359375,
+        "total_saved_ms": 49593262.0
+      },
+      {
+        "budget_fraction": 0.2,
+        "baseline_mean_ms": 3643.8857421875,
+        "baseline_p95_ms": 17628.529296875,
+        "optimized_mean_ms": 2985.569061279297,
+        "optimized_p95_ms": 13574.035034179688,
+        "total_saved_ms": 98747518.0
+      }
+    ],
+    "dl_guided_policy": [
+      {
+        "budget_fraction": 0.0,
+        "baseline_mean_ms": 3643.8857421875,
+        "baseline_p95_ms": 17628.529296875,
+        "optimized_mean_ms": 3643.8857421875,
+        "optimized_p95_ms": 17628.529296875,
+        "total_saved_ms": 0.0
+      },
+      {
+        "budget_fraction": 0.01,
+        "baseline_mean_ms": 3643.8857421875,
+        "baseline_p95_ms": 17628.529296875,
+        "optimized_mean_ms": 3351.09130859375,
+        "optimized_p95_ms": 14842.9873046875,
+        "total_saved_ms": 43919128.0
+      },
+      {
+        "budget_fraction": 0.02,
+        "baseline_mean_ms": 3643.8857421875,
+        "baseline_p95_ms": 17628.529296875,
+        "optimized_mean_ms": 3059.94287109375,
+        "optimized_p95_ms": 12359.3544921875,
+        "total_saved_ms": 87591424.0
+      },
+      {
+        "budget_fraction": 0.05,
+        "baseline_mean_ms": 3643.8857421875,
+        "baseline_p95_ms": 17628.529296875,
+        "optimized_mean_ms": 2375.58740234375,
+        "optimized_p95_ms": 9763.8779296875,
+        "total_saved_ms": 190244768.0
+      },
+      {
+        "budget_fraction": 0.1,
+        "baseline_mean_ms": 3643.8857421875,
+        "baseline_p95_ms": 17628.529296875,
+        "optimized_mean_ms": 1871.95947265625,
+        "optimized_p95_ms": 7354.56982421875,
+        "total_saved_ms": 265788928.0
+      },
+      {
+        "budget_fraction": 0.2,
+        "baseline_mean_ms": 3643.8857421875,
+        "baseline_p95_ms": 17628.529296875,
+        "optimized_mean_ms": 1261.4874267578125,
+        "optimized_p95_ms": 4621.22509765625,
+        "total_saved_ms": 357359744.0
+      }
+    ],
+    "oracle_upper_bound": [
+      {
+        "budget_fraction": 0.0,
+        "baseline_mean_ms": 3643.8857421875,
+        "baseline_p95_ms": 17628.529296875,
+        "optimized_mean_ms": 3643.8857421875,
+        "optimized_p95_ms": 17628.529296875,
+        "total_saved_ms": 0.0
+      },
+      {
+        "budget_fraction": 0.01,
+        "baseline_mean_ms": 3643.8857421875,
+        "baseline_p95_ms": 17628.529296875,
+        "optimized_mean_ms": 3269.29931640625,
+        "optimized_p95_ms": 14368.1123046875,
+        "total_saved_ms": 56188000.0
+      },
+      {
+        "budget_fraction": 0.02,
+        "baseline_mean_ms": 3643.8857421875,
+        "baseline_p95_ms": 17628.529296875,
+        "optimized_mean_ms": 2913.647705078125,
+        "optimized_p95_ms": 12049.0888671875,
+        "total_saved_ms": 109535712.0
+      },
+      {
+        "budget_fraction": 0.05,
+        "baseline_mean_ms": 3643.8857421875,
+        "baseline_p95_ms": 17628.529296875,
+        "optimized_mean_ms": 2167.920654296875,
+        "optimized_p95_ms": 9144.369140625,
+        "total_saved_ms": 221394704.0
+      },
+      {
+        "budget_fraction": 0.1,
+        "baseline_mean_ms": 3643.8857421875,
+        "baseline_p95_ms": 17628.529296875,
+        "optimized_mean_ms": 1580.8162841796875,
+        "optimized_p95_ms": 6144.267578125,
+        "total_saved_ms": 309460416.0
+      },
+      {
+        "budget_fraction": 0.2,
+        "baseline_mean_ms": 3643.8857421875,
+        "baseline_p95_ms": 17628.529296875,
+        "optimized_mean_ms": 979.8995361328125,
+        "optimized_p95_ms": 3269.64208984375,
+        "total_saved_ms": 399597952.0
+      }
+    ]
+  },
+  "artifacts": {
+    "plot": "/kaggle/working/faasnet_results_dl/optimization_summary_dl.png",
+    "metrics": "/kaggle/working/faasnet_results_dl/metrics_dl.json",
+    "model": "/kaggle/working/faasnet_results_dl/faasnet_tabular_dl.pt"
+  }
+}

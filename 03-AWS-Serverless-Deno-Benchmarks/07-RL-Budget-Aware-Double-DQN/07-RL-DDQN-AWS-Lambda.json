@@ -1,0 +1,97 @@
+{
+  "dataset": {
+    "rows": 485,
+    "train_rows": 388,
+    "test_rows": 97,
+    "train_sample_rows": 388,
+    "validation_rows": 38,
+    "test_sample_rows": 97,
+    "latency_summary_ms": {
+      "mean_ms": 394.43956701030936,
+      "median_ms": 397.8,
+      "p95_ms": 558.5279999999999,
+      "p99_ms": 578.558
+    }
+  },
+  "model": {
+    "algorithm": "Budget-Aware Double DQN",
+    "agent": "double_dqn",
+    "backend": "pytorch",
+    "accelerator": "cpu",
+    "hidden_dims": [
+      256,
+      128,
+      64
+    ],
+    "dropout": 0.1,
+    "why_it_fits": "A budget-aware DQN treats prewarming as a sequential decision problem and learns when to spend limited prewarming slots based on context plus remaining budget.",
+    "features": [
+      "runtime",
+      "region",
+      "function_bucket",
+      "memoryMB",
+      "hour_sin",
+      "hour_cos",
+      "weekday_sin",
+      "weekday_cos",
+      "log_function_frequency",
+      "budget_remaining_ratio",
+      "progress_ratio"
+    ],
+    "hyperparameters": {
+      "train_episodes": 320,
+      "episode_length": 512,
+      "batch_size": 512,
+      "learning_rate": 0.0008,
+      "gamma": 0.98
+    },
+    "regression_surrogate_summary": {
+      "rl_q_score_surrogate": {
+        "mae_ms": 391.4737548828125,
+        "rmse_ms": 404.77947998046875,
+        "r2": -14.451153718787312,
+        "mape_percent": 99.51448059082031
+      },
+      "median_baseline": {
+        "mae_ms": 86.07150268554688,
+        "rmse_ms": 103.06646728515625,
+        "r2": -0.0017484877853155556,
+        "mape_percent": 25.65218734741211
+      }
+    }
+  },
+  "optimization": {
+    "technique": "RL-guided sequential selective prewarming",
+    "assumption": "Each episode has a fixed prewarming budget and prewarmed events drop to the training warm floor.",
+    "warm_floor_ms": 208.5119,
+    "selected_budget_fraction": 0.1,
+    "episode_budget": 51,
+    "baseline": {
+      "mean_ms": 393.2491455078125,
+      "p95_ms": 543.0199584960938
+    },
+    "random_policy": {
+      "mean_ms": 296.20399475097656,
+      "p95_ms": 524.1912117004395,
+      "total_saved_ms": 9413.384033203125,
+      "prewarm_fraction": 0.5257731958762887
+    },
+    "rl_policy": {
+      "mean_ms": 298.3824768066406,
+      "p95_ms": 521.4379272460938,
+      "total_saved_ms": 9202.0732421875,
+      "prewarm_fraction": 0.5257731958762887
+    },
+    "oracle_policy": {
+      "mean_ms": 253.0352325439453,
+      "p95_ms": 384.1759948730469,
+      "total_saved_ms": 13600.7529296875,
+      "prewarm_fraction": 0.5257731958762887
+    }
+  },
+  "artifacts": {
+    "plot": "/kaggle/working/benchmark_results_rl_double_dqn/optimization_summary_rl.png",
+    "metrics": "/kaggle/working/benchmark_results_rl_double_dqn/metrics_rl.json",
+    "model": "/kaggle/working/benchmark_results_rl_double_dqn/benchmark_rl_double_dqn.pt"
+  }
+}
